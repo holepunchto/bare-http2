@@ -1,0 +1,38 @@
+{
+  "name": "bare-http2",
+  "version": "1.0.0",
+  "description": "Native HTTP/2 library for Bars",
+  "exports": {
+    ".": "./index.js",
+    "./package": "./package.json",
+    "./constants": "./lib/constants.js",
+    "./errors": "./lib/errors.js"
+  },
+  "files": [
+    "index.js",
+    "lib"
+  ],
+  "scripts": {
+    "test": "brittle-bare test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/holepunchto/bare-http2.git"
+  },
+  "author": "Holepunch",
+  "license": "Apache-2.0",
+  "bugs": {
+    "url": "https://github.com/holepunchto/bare-http2/issues"
+  },
+  "homepage": "https://github.com/holepunchto/bare-http2#readme",
+  "dependencies": {
+    "bare-events": "^2.6.0",
+    "bare-http2-parser": "github:holepunchto/bare-http2-parser",
+    "bare-stream": "^2.6.4",
+    "bare-tcp": "^2.2.0"
+  },
+  "devDependencies": {
+    "bare-tls": "^1.0.0",
+    "brittle": "^3.5.0"
+  }
+}
