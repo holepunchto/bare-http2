@@ -1,7 +1,7 @@
 {
   "name": "bare-http2",
-  "version": "1.0.0",
-  "description": "Native HTTP/2 library for Bars",
+  "version": "0.0.0",
+  "description": "Native HTTP/2 library for Bare",
   "exports": {
     ".": "./index.js",
     "./package": "./package.json",
@@ -29,7 +29,7 @@
   "homepage": "https://github.com/holepunchto/bare-http2#readme",
   "dependencies": {
     "bare-events": "^2.6.0",
-    "bare-http2-parser": "github:holepunchto/bare-http2-parser",
+    "bare-http2-parser": "^0.0.0",
     "bare-stream": "^2.6.4",
     "bare-tcp": "^2.2.0"
   },
