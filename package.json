@@ -29,7 +29,7 @@
   "homepage": "https://github.com/holepunchto/bare-http2#readme",
   "dependencies": {
     "bare-events": "^2.6.0",
-    "bare-http2-parser": "^0.0.0",
+    "bare-http2-parser": "^0.0.1",
     "bare-stream": "^2.6.4",
     "bare-tcp": "^2.2.0"
   },
