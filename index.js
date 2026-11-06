@@ -27,7 +27,7 @@ exports.errors = errors
  * @param {function} [onstream] - listener for 'stream' event
  * @returns {Http2Server}
  */
-exports.createServer = function createServer (opts, onstream) {
+exports.createServer = function createServer(opts, onstream) {
   return new Http2Server(opts, onstream)
 }
 
@@ -38,7 +38,7 @@ exports.createServer = function createServer (opts, onstream) {
  * @param {function} [onstream] - listener for 'stream' event
  * @returns {Http2SecureServer}
  */
-exports.createSecureServer = function createSecureServer (opts, onstream) {
+exports.createSecureServer = function createSecureServer(opts, onstream) {
   return new Http2SecureServer(opts, onstream)
 }
 
@@ -50,7 +50,7 @@ exports.createSecureServer = function createSecureServer (opts, onstream) {
  * @param {function} [onconnect] - one-time 'connect' listener
  * @returns {ClientHttp2Session}
  */
-exports.connect = function connect (authority, opts, onconnect) {
+exports.connect = function connect(authority, opts, onconnect) {
   if (typeof opts === 'function') {
     onconnect = opts
     opts = {}
@@ -63,7 +63,7 @@ exports.connect = function connect (authority, opts, onconnect) {
   if (typeof authority === 'string') {
     const url = new URL(authority)
     host = url.hostname
-    port = url.port ? parseInt(url.port, 10) : (url.protocol === 'https:' ? 443 : 80)
+    port = url.port ? parseInt(url.port, 10) : url.protocol === 'https:' ? 443 : 80
     secure = url.protocol === 'https:'
   } else {
     host = authority.host || authority.hostname || 'localhost'
@@ -117,7 +117,7 @@ exports.connect = function connect (authority, opts, onconnect) {
  * @param {object} settings - Settings object with named keys
  * @returns {Uint8Array} Binary SETTINGS payload
  */
-exports.getPackedSettings = function getPackedSettings (settings) {
+exports.getPackedSettings = function getPackedSettings(settings) {
   settings = settings || {}
 
   const entries = []
@@ -150,7 +150,7 @@ exports.getPackedSettings = function getPackedSettings (settings) {
  * @param {Uint8Array} buf - Binary SETTINGS payload
  * @returns {object} Settings object with named keys
  */
-exports.getUnpackedSettings = function getUnpackedSettings (buf) {
+exports.getUnpackedSettings = function getUnpackedSettings(buf) {
   if (buf.byteLength % 6 !== 0) {
     throw new RangeError('Buffer length must be a multiple of 6')
   }

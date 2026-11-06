@@ -13,7 +13,9 @@
     "lib"
   ],
   "scripts": {
-    "test": "brittle-bare test.js"
+    "format": "prettier --write . && lunte --fix",
+    "lint": "prettier --check . && lunte",
+    "test": "brittle-bare --coverage test.js"
   },
   "repository": {
     "type": "git",
@@ -33,6 +35,9 @@
   },
   "devDependencies": {
     "bare-tls": "^1.0.0",
-    "brittle": "^3.5.0"
+    "brittle": "^3.5.0",
+    "lunte": "^1.8.6",
+    "prettier": "^3.6.2",
+    "prettier-config-holepunch": "^2.0.0"
   }
 }

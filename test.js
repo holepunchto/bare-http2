@@ -19,12 +19,15 @@ test('createServer and connect', (t) => {
     const session = http2.connect('http://localhost:' + port)
 
     session.on('connect', () => {
-      const req = session.request({
-        ':method': 'GET',
-        ':path': '/hello',
-        ':scheme': 'http',
-        ':authority': 'localhost'
-      }, { endStream: true })
+      const req = session.request(
+        {
+          ':method': 'GET',
+          ':path': '/hello',
+          ':scheme': 'http',
+          ':authority': 'localhost'
+        },
+        { endStream: true }
+      )
 
       req.on('response', (headers) => {
         t.is(headers[':status'], '200')
@@ -55,12 +58,15 @@ test('request and response with body', (t) => {
     const session = http2.connect('http://localhost:' + port)
 
     session.on('connect', () => {
-      const req = session.request({
-        ':method': 'GET',
-        ':path': '/',
-        ':scheme': 'http',
-        ':authority': 'localhost'
-      }, { endStream: true })
+      const req = session.request(
+        {
+          ':method': 'GET',
+          ':path': '/',
+          ':scheme': 'http',
+          ':authority': 'localhost'
+        },
+        { endStream: true }
+      )
 
       const chunks = []
 
@@ -146,12 +152,15 @@ test('multiple concurrent streams', (t) => {
 
     session.on('connect', () => {
       for (const path of ['/a', '/b', '/c']) {
-        const req = session.request({
-          ':method': 'GET',
-          ':path': path,
-          ':scheme': 'http',
-          ':authority': 'localhost'
-        }, { endStream: true })
+        const req = session.request(
+          {
+            ':method': 'GET',
+            ':path': path,
+            ':scheme': 'http',
+            ':authority': 'localhost'
+          },
+          { endStream: true }
+        )
 
         const chunks = []
 
@@ -231,12 +240,15 @@ test('stream rst', (t) => {
     const session = http2.connect('http://localhost:' + port)
 
     session.on('connect', () => {
-      const req = session.request({
-        ':method': 'GET',
-        ':path': '/',
-        ':scheme': 'http',
-        ':authority': 'localhost'
-      }, { endStream: true })
+      const req = session.request(
+        {
+          ':method': 'GET',
+          ':path': '/',
+          ':scheme': 'http',
+          ':authority': 'localhost'
+        },
+        { endStream: true }
+      )
 
       req.close()
       session.close()
@@ -348,12 +360,15 @@ test('large body transfer', (t) => {
     const session = http2.connect('http://localhost:' + port)
 
     session.on('connect', () => {
-      const req = session.request({
-        ':method': 'GET',
-        ':path': '/',
-        ':scheme': 'http',
-        ':authority': 'localhost'
-      }, { endStream: true })
+      const req = session.request(
+        {
+          ':method': 'GET',
+          ':path': '/',
+          ':scheme': 'http',
+          ':authority': 'localhost'
+        },
+        { endStream: true }
+      )
 
       const chunks = []
 

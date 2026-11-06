@@ -23,7 +23,7 @@ server.on('stream', (stream, headers) => {
     stream.respond({ ':status': '200', 'content-type': 'text/plain' })
     let i = 0
     const iv = setInterval(() => {
-      stream.write('tick ' + (++i) + '\n')
+      stream.write('tick ' + ++i + '\n')
       if (i === 3) {
         clearInterval(iv)
         stream.end()
@@ -45,7 +45,7 @@ server.listen(0, () => {
   session.on('connect', () => {
     let pending = 0
 
-    function done () {
+    function done() {
       if (--pending === 0) {
         session.close()
         server.close()
@@ -66,13 +66,16 @@ server.listen(0, () => {
   })
 })
 
-function get (session, path, cb) {
-  const req = session.request({
-    ':method': 'GET',
-    ':path': path,
-    ':scheme': 'http',
-    ':authority': 'localhost'
-  }, { endStream: true })
+function get(session, path, cb) {
+  const req = session.request(
+    {
+      ':method': 'GET',
+      ':path': path,
+      ':scheme': 'http',
+      ':authority': 'localhost'
+    },
+    { endStream: true }
+  )
 
   const chunks = []
 
@@ -87,7 +90,7 @@ function get (session, path, cb) {
   })
 }
 
-function post (session, path, body, cb) {
+function post(session, path, body, cb) {
   const req = session.request({
     ':method': 'POST',
     ':path': path,

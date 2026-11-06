@@ -38,12 +38,15 @@ const http2 = require('bare-http2')
 const session = http2.connect('http://localhost:8443')
 
 session.on('connect', () => {
-  const req = session.request({
-    ':method': 'GET',
-    ':path': '/',
-    ':scheme': 'http',
-    ':authority': 'localhost'
-  }, { endStream: true })
+  const req = session.request(
+    {
+      ':method': 'GET',
+      ':path': '/',
+      ':scheme': 'http',
+      ':authority': 'localhost'
+    },
+    { endStream: true }
+  )
 
   req.on('response', (headers) => {
     console.log(headers[':status'])
