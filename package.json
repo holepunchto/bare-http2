@@ -1,6 +1,6 @@
 {
   "name": "bare-http2",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "HTTP/2 library for Bare",
   "exports": {
     ".": "./index.js",
