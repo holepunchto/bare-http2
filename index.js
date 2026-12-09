@@ -5,6 +5,7 @@ const { Http2Stream, ClientHttp2Stream, ServerHttp2Stream } = require('./lib/str
 const { Http2Server, Http2SecureServer } = require('./lib/server')
 const constants = require('./lib/constants')
 const errors = require('./lib/errors')
+const { toEntries, fromEntries } = require('./lib/settings')
 
 exports.Http2Session = Http2Session
 exports.ClientHttp2Session = ClientHttp2Session
@@ -65,10 +66,12 @@ exports.connect = function connect(authority, opts, onconnect) {
     host = url.hostname
     port = url.port ? parseInt(url.port, 10) : url.protocol === 'https:' ? 443 : 80
     secure = url.protocol === 'https:'
+    authority = url.host
   } else {
     host = authority.host || authority.hostname || 'localhost'
     port = authority.port || (authority.protocol === 'https:' ? 443 : 80)
     secure = authority.protocol === 'https:' || opts.secure
+    authority = `${host}:${port}`
   }
 
   let socket
@@ -92,11 +95,11 @@ exports.connect = function connect(authority, opts, onconnect) {
     socket = tcp.createConnection({ host, port })
   }
 
-  const session = new ClientHttp2Session(socket, opts)
+  const session = new ClientHttp2Session(socket, { ...opts, authority })
 
   if (onconnect) session.once('connect', onconnect)
 
-  socket.once('connect', () => {
+  socket.once(secure ? 'secureConnect' : 'connect', () => {
     session.emit('connect', session, socket)
   })
 
@@ -118,25 +121,14 @@ exports.connect = function connect(authority, opts, onconnect) {
  * @returns {Uint8Array} Binary SETTINGS payload
  */
 exports.getPackedSettings = function getPackedSettings(settings) {
-  settings = settings || {}
-
-  const entries = []
-
-  for (const key of Object.keys(settings)) {
-    const id = constants.SETTINGS_MAP[key]
-    if (id === undefined) continue
-
-    const value = typeof settings[key] === 'boolean' ? (settings[key] ? 1 : 0) : settings[key]
-    entries.push({ id, value })
-  }
+  const entries = toEntries(settings || {})
 
   const buf = new Uint8Array(entries.length * 6)
   const view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength)
 
   for (let i = 0; i < entries.length; i++) {
-    const offset = i * 6
-    view.setUint16(offset, entries[i].id, false)
-    view.setUint32(offset + 2, entries[i].value, false)
+    view.setUint16(i * 6, entries[i][0], false)
+    view.setUint32(i * 6 + 2, entries[i][1], false)
   }
 
   return buf
@@ -156,21 +148,11 @@ exports.getUnpackedSettings = function getUnpackedSettings(buf) {
   }
 
   const view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength)
-  const result = {}
-  const idToName = {}
-
-  for (const key of Object.keys(constants.SETTINGS_MAP)) {
-    idToName[constants.SETTINGS_MAP[key]] = key
-  }
+  const entries = []
 
   for (let i = 0; i < buf.byteLength; i += 6) {
-    const id = view.getUint16(i, false)
-    const value = view.getUint32(i + 2, false)
-    const name = idToName[id]
-    if (name) {
-      result[name] = name === 'enablePush' ? !!value : value
-    }
+    entries.push([view.getUint16(i, false), view.getUint32(i + 2, false)])
   }
 
-  return result
+  return fromEntries(entries)
 }

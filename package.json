@@ -1,7 +1,7 @@
 {
   "name": "bare-http2",
   "version": "0.0.1",
-  "description": "Native HTTP/2 library for Bare",
+  "description": "HTTP/2 library for Bare",
   "exports": {
     ".": "./index.js",
     "./package": "./package.json",
@@ -10,8 +10,13 @@
   },
   "files": [
     "index.js",
-    "lib"
+    "lib",
+    "binding.cc",
+    "binding.js",
+    "CMakeLists.txt",
+    "prebuilds"
   ],
+  "addon": true,
   "scripts": {
     "format": "prettier --write . && lunte --fix",
     "lint": "prettier --check . && lunte",
@@ -29,13 +34,14 @@
   "homepage": "https://github.com/holepunchto/bare-http2#readme",
   "dependencies": {
     "bare-events": "^2.6.0",
-    "bare-http2-parser": "^0.0.1",
     "bare-stream": "^2.6.4",
     "bare-tcp": "^2.2.0"
   },
   "devDependencies": {
-    "bare-tls": "^1.0.0",
+    "bare-tls": "^4.2.2",
     "brittle": "^3.5.0",
+    "cmake-bare": "^1.6.5",
+    "cmake-fetch": "^1.4.6",
     "lunte": "^1.8.6",
     "prettier": "^3.6.2",
     "prettier-config-holepunch": "^2.0.0"
