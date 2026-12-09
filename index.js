@@ -1,4 +1,5 @@
 const tcp = require('bare-tcp')
+const tls = require('bare-tls')
 
 const { Http2Session, ClientHttp2Session, ServerHttp2Session } = require('./lib/session')
 const { Http2Stream, ClientHttp2Stream, ServerHttp2Stream } = require('./lib/stream')
@@ -77,16 +78,8 @@ exports.connect = function connect(authority, opts, onconnect) {
   let socket
 
   if (secure) {
-    let TLSSocket
-
-    try {
-      TLSSocket = require('bare-tls').Socket
-    } catch {
-      throw new Error('bare-tls is required for HTTPS connections')
-    }
-
     const rawSocket = tcp.createConnection({ host, port })
-    socket = new TLSSocket(rawSocket, {
+    socket = new tls.Socket(rawSocket, {
       ...opts,
       host,
       alpnProtocols: opts.alpnProtocols || ['h2']

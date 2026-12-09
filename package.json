@@ -35,10 +35,10 @@
   "dependencies": {
     "bare-events": "^2.6.0",
     "bare-stream": "^2.6.4",
-    "bare-tcp": "^2.2.0"
+    "bare-tcp": "^2.2.0",
+    "bare-tls": "^4.2.2"
   },
   "devDependencies": {
-    "bare-tls": "^4.2.2",
     "brittle": "^3.5.0",
     "cmake-bare": "^1.6.5",
     "cmake-fetch": "^1.4.6",
